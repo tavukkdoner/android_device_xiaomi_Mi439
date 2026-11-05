@@ -100,10 +100,18 @@ on property:sys.boot_completed=1
 
     # Enable ZRAM
     swapon_all /vendor/etc/fstab.qcom
-    write /proc/sys/vm/swappiness 180
+    write /proc/sys/vm/swappiness 130
+    write /proc/sys/vm/dirty_ratio 10
+    write /proc/sys/vm/dirty_background_ratio 5
+    write /proc/sys/vm/vfs_cache_pressure 130
+    write /proc/sys/vm/dirty_expire_centisecs 200
+    write /proc/sys/vm/dirty_writeback_centisecs 100
+    write /proc/sys/vm/max_map_count 262144
+    write /proc/sys/vm/min_free_kbytes 40960
+    write /proc/sys/vm/extra_free_kbytes 20480
     write /proc/sys/vm/page-cluster 0
     write /proc/sys/vm/watermark_boost_factor 0
-    write /proc/sys/vm/watermark_scale_factor 125
+    write /proc/sys/vm/watermark_scale_factor 150
 	
     # After boot time cpuset and stune
     write /dev/cpuset/top-app/cpus 0-6
