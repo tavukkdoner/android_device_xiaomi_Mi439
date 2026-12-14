@@ -19,13 +19,12 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 
 # Overlays
 PRODUCT_PACKAGES += \
+    FrameworksResMi439 \
+    SettingsResMi439 \
     xiaomi_pine_overlay \
     xiaomi_olive_overlay \
     xiaomi_olive_overlay_Aperture \
     xiaomi_olive_overlay_SystemUI
-
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
-DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-haptics
 
 # Boot animation
 TARGET_SCREEN_HEIGHT := 1440
